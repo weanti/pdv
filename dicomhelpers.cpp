@@ -330,8 +330,7 @@ std::list<std::vector<char>> getFrames(DcmDataSet *dataset,
       DcmFrame *frame = dcm_filehandle_read_frame(&error, filehandle, idx);
       uint32_t length = dcm_frame_get_length(frame);
       const char *value = dcm_frame_get_value(frame);
-      std::vector<char> pixels(length);
-      std::copy(value, value + length, pixels.data());
+      std::vector<char> pixels(value, value + length);
       frames.push_back(pixels);
     }
     return frames;
@@ -357,8 +356,7 @@ std::list<std::vector<char>> getFrames(DcmDataSet *dataset,
     const uint32_t length = dcm_element_get_length(element);
     const char *value = nullptr;
     dcm_element_get_value_binary(&error, element, (const void **)&value);
-    std::vector<char> pixels(length);
-    std::copy(value, value + length, pixels.data());
+    std::vector<char> pixels(value, value + length);
     std::list<std::vector<char>> frames;
     frames.push_back(pixels);
     return frames;
