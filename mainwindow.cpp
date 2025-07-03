@@ -172,15 +172,14 @@ void MainWindow::readFrames(const char *txSyntax) {
         return;
       }
 
+      const unsigned int size = columns * rows;
       switch (ba) {
       case 8: {
-        const unsigned int size = columns * rows;
         const char *in = frame.data();
         int *out = image.component0.data();
         std::copy(in, in + size, out);
       } break;
       case 16: {
-        const unsigned int size = columns * rows;
         const short *in = (const short *)(frame.data());
         int *out = image.component0.data();
         std::copy(in, in + size, out);
