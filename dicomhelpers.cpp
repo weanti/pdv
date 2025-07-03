@@ -179,10 +179,9 @@ DcmElement *readDataElement(DcmIO *io, uint32_t tag, bool explicitVR) {
   case DCM_VR_UI:
   case DCM_VR_UR:
   case DCM_VR_UT: {
-    char *buf = (char *)malloc(length + 1);
-    dcm_io_read(&error, io, buf, length);
-    dcm_element_set_value_string(&error, element, buf, false);
-    free(buf);
+    std::vector<char> buf(length + 1);
+    dcm_io_read(&error, io, buf.data(), length);
+    dcm_element_set_value_string(&error, element, buf.data(), false);
   } break;
   case DCM_VR_AT: {
     int32_t value = 0;
@@ -206,10 +205,9 @@ DcmElement *readDataElement(DcmIO *io, uint32_t tag, bool explicitVR) {
   case DCM_VR_OV:
   case DCM_VR_OW: {
     if (length != UNDEFINED_LENGTH) {
-      char *buf = (char *)malloc(length + 1);
-      dcm_io_read(&error, io, buf, length);
-      dcm_element_set_value_binary(&error, element, buf, length, false);
-      free(buf);
+      std::vector<char> buf(length + 1);
+      dcm_io_read(&error, io, buf.data(), length);
+      dcm_element_set_value_binary(&error, element, buf.data(), length, false);
     } else {
       uint32_t next_tag = readTag(io);
       if (next_tag == DCM_ITEM) { // item, Basic Offset Table

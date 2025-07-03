@@ -18,35 +18,33 @@ Fl_Image *convert(const image_data &image) {
                      [](int value) { return static_cast<uint16_t>(value); });
       histeq(intermediate);
       normalizeToBitsUsed(intermediate, 8);
-      unsigned char *converted = (unsigned char *)malloc(size);
-      std::transform(intermediate.cbegin(), intermediate.cend(), converted,
-                     [](unsigned char value) {
+      std::vector<uint8_t> converted(size);
+      std::transform(intermediate.cbegin(), intermediate.cend(),
+                     converted.begin(), [](unsigned char value) {
                        return static_cast<unsigned char>(value);
                      });
       Fl_Image *copy =
-          Fl_RGB_Image(converted, image.width, image.height, 1, 0).copy();
-      free(converted);
+          Fl_RGB_Image(converted.data(), image.width, image.height, 1, 0)
+              .copy();
       return copy;
     }
     if (image.bpp == 8) {
       std::vector<uint8_t> converted(image.component0.size());
       const int *pdata = image.component0.data();
-      std::transform(pdata, pdata + image.component0.size(), converted.data(),
+      std::transform(pdata, pdata + image.component0.size(), converted.begin(),
                      [](int value) { return static_cast<uint8_t>(value); });
       return Fl_RGB_Image(converted.data(), image.width, image.height, 1, 0)
           .copy(image.width, image.height);
     }
     if (image.bpp == 1) {
       const unsigned int size = image.width * image.height;
-      unsigned char *converted = (unsigned char *)malloc(size);
-      unsigned char *cur = converted;
-      for (unsigned int i = 0; i < size; i++) {
-        *cur = (image.component0.data()[i] != 0) ? 0x80 : 0x0;
-        cur++;
-      }
+      std::vector<uint8_t> converted(size);
+      std::transform(image.component0.cbegin(), image.component0.cend(),
+                     converted.begin(),
+                     [](int value) { return value != 0 ? 0x80 : 0x0; });
       Fl_Image *copy =
-          Fl_RGB_Image(converted, image.width, image.height, 1, 0).copy();
-      free(converted);
+          Fl_RGB_Image(converted.data(), image.width, image.height, 1, 0)
+              .copy();
       return copy;
     }
   } else if (image.components == 3) {
@@ -54,8 +52,8 @@ Fl_Image *convert(const image_data &image) {
     const int *pgreen = image.component1.data();
     const int *pblue = image.component2.data();
     const unsigned int size = image.width * image.height;
-    unsigned char *converted = (unsigned char *)malloc(size * 3);
-    unsigned char *pdata = converted;
+    std::vector<uint8_t> converted(size * 3);
+    unsigned char *pdata = converted.data();
     for (unsigned int i = 0; i < size; i++) {
       *pdata = *pred;
       pdata++;
@@ -71,8 +69,7 @@ Fl_Image *convert(const image_data &image) {
       pblue++;
     }
     Fl_Image *copy =
-        Fl_RGB_Image(converted, image.width, image.height, 3).copy();
-    free(converted);
+        Fl_RGB_Image(converted.data(), image.width, image.height, 3).copy();
     return copy;
   }
   return nullptr;
