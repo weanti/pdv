@@ -12,6 +12,7 @@ set(PROJECT_SOURCES
     mainwindow.h
     dicomhelpers.h
     dicomhelpers.cpp
+    image_data.h
     imagehelpers.h
     imagehelpers.cpp
     compression.h
