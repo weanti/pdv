@@ -36,11 +36,11 @@ MainWindow::MainWindow(int x, int y, int w, int h, const char *l)
   mImageDisplay->box(FL_FLAT_BOX);
   mPrev = new Fl_Button(x, y + h - 20, 30, 20);
   mPrev->label("@<");
-  mPrev->callback(
-      [](Fl_Widget *w, void *data) { ((MainWindow *)data)->prev(); }, this);
+  mPrev->callback([](Fl_Widget *, void *data) { ((MainWindow *)data)->prev(); },
+                  this);
   mNext = new Fl_Button(x + w - 30, y + h - 20, 30, 20);
-  mNext->callback(
-      [](Fl_Widget *w, void *data) { ((MainWindow *)data)->next(); }, this);
+  mNext->callback([](Fl_Widget *, void *data) { ((MainWindow *)data)->next(); },
+                  this);
   mNext->label("@>");
   end();
 }
@@ -166,7 +166,7 @@ void MainWindow::readFrames(const char *txSyntax) {
       image.bpp = ba;
       if (pi == "MONOCHROME2" || pi == "MONOCHROME1") {
         image.components = 1;
-        image.component0.resize(rows * columns * (ba + 7) / 8);
+        image.component0.resize(rows * columns * (ba / 8));
       } else {
         // not implemented
         return;
