@@ -55,18 +55,9 @@ Fl_Image *convert(const image_data &image) {
     std::vector<uint8_t> converted(size * 3);
     unsigned char *pdata = converted.data();
     for (unsigned int i = 0; i < size; i++) {
-      *pdata = *pred;
-      pdata++;
-
-      *pdata = *pgreen;
-      pdata++;
-
-      *pdata = *pblue;
-      pdata++;
-
-      pred++;
-      pgreen++;
-      pblue++;
+      *pdata++ = *pred++;
+      *pdata++ = *pgreen++;
+      *pdata++ = *pblue++;
     }
     Fl_Image *copy =
         Fl_RGB_Image(converted.data(), image.width, image.height, 3).copy();
