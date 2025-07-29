@@ -15,8 +15,8 @@ class Fl_Image;
 
 template <typename T> void histeq(std::vector<T> &buf) {
   const T maxval = std::numeric_limits<T>::max();
-  std::vector<uint32_t> hist(maxval);
-  std::vector<uint32_t> new_val(maxval);
+  std::vector<uint32_t> hist(maxval+1);
+  std::vector<uint32_t> new_val(maxval+1);
   for (auto &val : buf) {
     hist[val]++;
   }
