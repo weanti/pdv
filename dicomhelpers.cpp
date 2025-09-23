@@ -212,7 +212,12 @@ DcmElement *readDataElement(DcmIO *io, uint32_t tag, bool explicitVR) {
       uint32_t next_tag = readTag(io);
       if (next_tag == DCM_ITEM) { // item, Basic Offset Table
         uint32_t bot_length = readLength(io, next_tag);
-        if (bot_length == 0) // 1 fragment = 1 frame OR all fragments = 1 frame
+        int32_t value = 0;
+        dcm_io_read(&error, io, (char *)&value, bot_length);
+        // if BOT value is 0 then we need to iterate through all the items
+        if (value == 0) // case 1: all frames are in a separate fragment (1 to 1
+                        // mapping).
+                        // case 2: all fragments = 1 frame
         {
           std::vector<char> pixeldata;
           next_tag = readTag(io);
@@ -231,6 +236,7 @@ DcmElement *readDataElement(DcmIO *io, uint32_t tag, bool explicitVR) {
                                          pixeldata.size(), false);
           }
         }
+        // else libdicom shall handle this case internally
       }
     }
   } break;
