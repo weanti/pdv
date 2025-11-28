@@ -5,7 +5,7 @@ This is a very simple dicom viewer. I use it for testing purposes. It may not co
 
 ## Dependencies:
 * fltk 1.3.* (and maybe 1.4)
-* libdicom 1.2+. (Some bugs are present in 1.2, but hopefully the pending pr-s are going to be accepted.)
+* libdicom development version newer than 1.2.
 * openjpeg 2.5.0+
 
 ## Build
